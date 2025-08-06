@@ -24,3 +24,18 @@ new L.GPX("Trayectoria.gpx", {
 }).on('loaded', function(e) {
   map.fitBounds(e.target.getBounds());
 }).addTo(map);
+const fotos = [
+  { archivo: 'imagen_1.jpeg', lat: 4.628135, lon: -74.065502 },
+  { archivo: 'imagen_2.jpeg', lat: 4.632445, lon: -74.064183 },
+  { archivo: 'imagen_3.jpeg', lat: 4.633086, lon: -74.063474 },
+  { archivo: 'imagen_4.jpeg', lat: 4.633137, lon: -74.063098 },
+  { archivo: 'imagen_5.jpeg', lat: 4.631902, lon: -74.062853 },
+  { archivo: 'imagen_6.jpeg', lat: 4.630955, lon: -74.062023 },
+  { archivo: 'imagen_7.jpeg', lat: 4.629727, lon: -74.060999 },
+  { archivo: 'imagen_8.jpeg', lat: 4.630507, lon: -74.061360 },
+];
+fotos.forEach(foto => {
+  L.marker([foto.lat, foto.lon])
+    .addTo(map)
+    .bindPopup(`<img src="imagenes/${foto.archivo}" width="200"><br><b>${foto.archivo}</b>`);
+});
